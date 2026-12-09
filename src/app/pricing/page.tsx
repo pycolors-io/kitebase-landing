@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/config/metadata";
 import { Check, Minus } from "lucide-react";
 import {
   Table,
@@ -16,12 +17,12 @@ import { SectionHeading } from "@/components/sections/section-heading";
 import { faqs } from "@/data/home";
 import { comparison, plans } from "@/data/pricing";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Pricing",
   description:
     "Kitebase plans for every stage: a free Hobby plan, Team for products with customers and Scale for high-volume workloads.",
-  alternates: { canonical: "/pricing" },
-};
+  path: "/pricing",
+});
 
 function Value({ value }: { value: boolean | string }) {
   if (typeof value === "string") return <span>{value}</span>;

@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     description: siteConfig.description,
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Kitebase — The event API for product teams",
     description: siteConfig.description,
   },
