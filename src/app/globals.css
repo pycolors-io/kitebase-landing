@@ -1,0 +1,408 @@
+@import "@pycolors/tokens/tokens.css";
+@import "tailwindcss";
+@source "../../node_modules/@pycolors/ui";
+@custom-variant dark (&:is(.dark *));
+
+/* ==========================================================================
+   Kitebase — PyColors Signature style
+   Graphite neutrals, one violet accent, serif display headings, a fine grid
+   surface and full-width ink chapters. Shared PyColors tokens stay intact;
+   these values only rebind them for this template.
+   ========================================================================== */
+
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-serif:
+    "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* Graphite light canvas. */
+:root {
+  --radius: 0.3125rem;
+  --kb-canvas: #ffffff;
+  --kb-ink-base: #0a0a0a;
+
+  --background: #ffffff;
+  --foreground: #171717;
+  --card: #ffffff;
+  --muted: #f5f5f5;
+  --muted-foreground: #5c5c5c;
+  --secondary: #f2f2f2;
+  --accent: #ebebeb;
+  --primary: #68378c;
+  --primary-foreground: #ffffff;
+  --brand-primary: var(--primary);
+  --brand-primary-hover: #57297a;
+  --border: #e3e3e3;
+  --border-subtle: #ececec;
+  --border-strong: #8a8a8a;
+  --input: #cfcfcf;
+  --ring: #68378c;
+  --success: #17804f;
+  --success-foreground: #ffffff;
+  --warning: #f2c94c;
+  --warning-foreground: #2a2105;
+
+  --kb-grid-ink: #171717;
+  --kb-grid-glow: transparent;
+  --kb-grid-opacity: 0.07;
+  --kb-mark: #eadff2;
+  --kb-code: #fafafa;
+  --kb-code-foreground: #262626;
+  --kb-code-muted: #6b6b6b;
+  --kb-code-key: #68378c;
+  --kb-code-string: #17643f;
+
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.04);
+  --shadow-strong: 0 24px 64px -24px rgb(0 0 0 / 0.28);
+}
+
+/* Graphite dark palette: the dark theme and every ink chapter in light mode. */
+.dark,
+.kb-ink {
+  --background: #0a0a0a;
+  --foreground: #f5f5f5;
+  --card: #141414;
+  --muted: #1f1f1f;
+  --muted-foreground: #a8a8a8;
+  --secondary: #1f1f1f;
+  --accent: #262626;
+  --primary: #d3afe9;
+  --primary-foreground: #15151c;
+  --brand-primary: var(--primary);
+  --brand-primary-hover: #e4c9f3;
+  --border: #2b2b2b;
+  --border-subtle: #222222;
+  --border-strong: #8a8a8a;
+  --input: #3a3a3a;
+  --ring: #d3afe9;
+  --success: #6fd4a1;
+  --success-foreground: #0d2418;
+  --warning: #f2c94c;
+  --warning-foreground: #2a2105;
+
+  --kb-grid-ink: #f5f5f5;
+  --kb-grid-glow: #9363e8;
+  --kb-grid-opacity: 0.09;
+  --kb-mark: #4b278b;
+  --kb-code: #0f0f0f;
+  --kb-code-foreground: #e8e8e8;
+  --kb-code-muted: #8f8f8f;
+  --kb-code-key: #d3afe9;
+  --kb-code-string: #8fdcb3;
+
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-strong: 0 32px 80px -32px rgb(0 0 0 / 0.75);
+}
+
+.dark {
+  --kb-canvas: #0a0a0a;
+  --kb-ink-base: #0a0a0a;
+}
+
+/* Re-resolve derived roles wherever the palette changes. */
+:root,
+.dark,
+.kb-ink {
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --secondary-foreground: var(--foreground);
+  --accent-foreground: var(--foreground);
+  --surface: var(--card);
+  --surface-foreground: var(--foreground);
+  --surface-muted: var(--muted);
+  --surface-elevated: var(--card);
+  --surface-inverted: var(--foreground);
+  --surface-inverted-foreground: var(--background);
+}
+
+.kb-ink {
+  color: var(--foreground);
+  background-color: var(--kb-ink-base);
+}
+
+/* In the dark theme the chapters lift slightly off the page instead. */
+.dark .kb-ink {
+  --kb-ink-base: #0e0e0e;
+  border-block: 1px solid var(--border-subtle);
+}
+
+@theme inline {
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: var(--radius);
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
+  --radius-3xl: 8px;
+  --color-kb-code: var(--kb-code);
+  --color-kb-code-foreground: var(--kb-code-foreground);
+  --color-kb-code-muted: var(--kb-code-muted);
+  --color-kb-code-key: var(--kb-code-key);
+  --color-kb-code-string: var(--kb-code-string);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-padding-top: 5rem;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background font-sans text-foreground;
+    font-feature-settings: "ss01", "cv11";
+  }
+  :where(a, button, summary, [role="tab"], [tabindex="0"]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 28%, transparent);
+  }
+}
+
+@layer components {
+  .kb-container {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .kb-section {
+    @apply py-20 sm:py-28;
+  }
+  .kb-eyebrow {
+    @apply font-mono text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-muted-foreground;
+  }
+
+  /* Signature display type: serif, tight and balanced. */
+  .kb-display {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  .kb-heading {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .kb-lede {
+    @apply text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8;
+    text-wrap: pretty;
+  }
+
+  /* One flat highlight per line when an accented phrase wraps. */
+  .kb-mark {
+    padding-inline: 0.05em;
+    background-image: linear-gradient(
+      to bottom,
+      transparent 62%,
+      var(--kb-mark) 62% 90%,
+      transparent 90%
+    );
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* Meta rule: a centred label between two hairlines. */
+  .kb-meta {
+    @apply flex items-center justify-center gap-4;
+  }
+  .kb-meta::before,
+  .kb-meta::after {
+    content: "";
+    flex: 1;
+    min-width: 1rem;
+    max-width: 10rem;
+    border-top: 1px solid currentColor;
+    opacity: 0.28;
+  }
+
+  .kb-panel {
+    @apply rounded-lg border border-border bg-card;
+    box-shadow: var(--shadow-strong);
+  }
+
+  .kb-code {
+    @apply bg-kb-code font-mono text-[0.8125rem] leading-6 text-kb-code-foreground;
+    tab-size: 2;
+  }
+
+  /* Hairline bento grid: a 1px gap painted with the border colour. */
+  .kb-hairline-grid {
+    @apply grid gap-px overflow-hidden rounded-lg border border-border bg-border;
+  }
+  .kb-hairline-grid > * {
+    @apply bg-background;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Grid surface: a 2.5rem grid that fades out from the top centre.
+   -------------------------------------------------------------------------- */
+@media screen and (forced-colors: none) {
+  .kb-grid-surface {
+    position: relative;
+    isolation: isolate;
+  }
+  .kb-grid-surface::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    max-height: 40rem;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, var(--kb-grid-ink) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--kb-grid-ink) 1px, transparent 1px),
+      radial-gradient(ellipse at 50% 0%, var(--kb-grid-glow), transparent 70%);
+    background-size:
+      2.5rem 2.5rem,
+      2.5rem 2.5rem,
+      100% 100%;
+    background-repeat: repeat, repeat, no-repeat;
+    background-position: top center;
+    opacity: var(--kb-grid-opacity);
+    mask-image: radial-gradient(
+      ellipse 72% 100% at 50% 0,
+      black 12%,
+      transparent 96%
+    );
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Overlapping hero: the ink band stops part-way through the product panel,
+   so the panel straddles the next section. Content stays in normal flow.
+   -------------------------------------------------------------------------- */
+.kb-overlap {
+  --kb-overlap: clamp(6rem, 16vw, 13rem);
+  background: linear-gradient(
+    to bottom,
+    var(--kb-ink-base) 0 calc(100% - var(--kb-overlap)),
+    var(--kb-canvas) calc(100% - var(--kb-overlap))
+  );
+}
+.dark .kb-overlap {
+  border-block-end: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Fibonacci geometry, decorative only.
+   -------------------------------------------------------------------------- */
+.kb-fibonacci {
+  position: absolute;
+  z-index: -1;
+  inset: -2rem 0 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  mask-image:
+    linear-gradient(transparent, #000 12%, #000 70%, transparent),
+    linear-gradient(90deg, #000 6%, transparent 30%, transparent 70%, #000 94%);
+  mask-composite: intersect;
+}
+.kb-fibonacci svg {
+  position: absolute;
+  width: clamp(18rem, 32vw, 31rem);
+  height: auto;
+}
+.kb-fibonacci svg:first-child {
+  top: -8rem;
+  left: -9rem;
+  transform: rotate(-90deg);
+}
+.kb-fibonacci svg:last-child {
+  top: -4rem;
+  right: -9rem;
+  transform: rotate(90deg);
+}
+.kb-fibonacci-tiles {
+  stroke: color-mix(in oklab, var(--foreground) 7%, transparent);
+}
+.kb-fibonacci-tint {
+  fill: color-mix(in oklab, var(--primary) 3%, transparent);
+}
+.kb-fibonacci-spiral {
+  stroke: color-mix(in oklab, var(--primary) 34%, transparent);
+}
+@media (max-width: 63.999rem) {
+  .kb-fibonacci {
+    opacity: 0.6;
+  }
+  .kb-fibonacci svg:first-child {
+    left: -14rem;
+  }
+  .kb-fibonacci svg:last-child {
+    right: -14rem;
+  }
+}
+@media (forced-colors: active) {
+  .kb-fibonacci {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   FAQ disclosure (native details/summary).
+   -------------------------------------------------------------------------- */
+.kb-faq summary {
+  list-style: none;
+}
+.kb-faq summary::-webkit-details-marker {
+  display: none;
+}
+.kb-faq[open] .kb-faq-icon {
+  transform: rotate(45deg);
+}
+
+/* --------------------------------------------------------------------------
+   Motion: a single, short entrance. Nothing moves with reduced motion.
+   -------------------------------------------------------------------------- */
+@keyframes kb-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes kb-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .kb-enter {
+    animation: kb-enter 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .kb-enter-late {
+    animation: kb-enter 720ms 120ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .kb-fibonacci svg {
+    animation: kb-fade 900ms ease-out both;
+  }
+  .kb-faq-icon {
+    transition: transform 160ms ease;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
