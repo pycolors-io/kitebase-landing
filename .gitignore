@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# Environments (keep .env.example only)
+.env*
+!.env.example
+
+# Logs
+*.log
+
+# OS / editor
+.DS_Store
+.vercel/
+coverage/
