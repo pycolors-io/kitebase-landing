@@ -61,8 +61,25 @@ pnpm test
 pnpm build
 ```
 
-Set `NEXT_PUBLIC_APP_URL` (see `.env.example`) to the deployed URL so metadata,
-`robots.txt` and `sitemap.xml` use the right origin.
+### Deploy on your own domain
+
+Canonical URLs, Open Graph and Twitter cards, `robots.txt` and `sitemap.xml`
+all use one public origin. Set it before you build:
+
+```bash
+NEXT_PUBLIC_APP_URL=https://kitebase.example.com
+```
+
+- Use the full origin with `https://`, without a trailing path. A bare domain
+  such as `kitebase.example.com` is accepted and treated as `https://`.
+- The value is read at build time: on Vercel, add it to the project's
+  environment variables, then redeploy.
+- If it is not set on Vercel, the project's production domain
+  (`VERCEL_PROJECT_PRODUCTION_URL`) is used instead.
+- Without either, the build falls back to `http://localhost:3000` and prints a
+  warning. Do not deploy that build publicly.
+- Social previews use the generated `src/app/opengraph-image.tsx`. Edit it to
+  match your product.
 
 ## Accessibility
 

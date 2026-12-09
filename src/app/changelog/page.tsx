@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/config/metadata";
 import { Badge } from "@pycolors/ui";
 import { FinalCta } from "@/components/sections/final-cta";
 import { PageIntro } from "@/components/sections/page-intro";
 import { changelog, formatDate } from "@/data/changelog";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Changelog",
   description: "New features, improvements and fixes shipped to Kitebase.",
-  alternates: { canonical: "/changelog" },
-};
+  path: "/changelog",
+});
 
 export default function ChangelogPage() {
   return (
