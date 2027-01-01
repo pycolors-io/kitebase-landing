@@ -1,5 +1,12 @@
 # Kitebase Landing Changelog
 
+## 0.1.2
+
+### Patch Changes
+
+- Updated dependencies [0628caf]
+  - @pycolors/ui@1.9.0
+
 ## 0.1.1
 
 ### Patch Changes
